@@ -1,3 +1,59 @@
+# README para compilacion de TEA
+
+---
+
+## 1. Estructura del proyecto
+
+```
+.
+├── Dockerfile
+├── run.sh
+├── TEA/     
+│   ├── main.c
+│   ├── tea.s
+|   ├── startup.s
+│   ├── linker.ld
+│   ├── build.sh
+│   └── run-qemu.sh
+└── README.md
+```
+
+- `TEA/` contiene el programa TEA(asm) y interfaz(C++)
+- `Dockerfile` define la imagen que incluye el emulador QEMU y el toolchain RISC-V
+- `run.sh` automatiza la construcción de la imagen y la ejecución del contenedor
+
+---
+
+## 2. Inicio rápido
+
+### Paso 1: Construir el contenedor
+```bash
+chmod +x run.sh
+./run.sh
+```
+
+### Paso 2: Compilar TEA
+```bash
+# Para el ejemplo de ensamblador puro
+cd /home/rvqemu-dev/workspace/TEA
+./build.sh
+```
+
+### Paso 3: Ejecutar con QEMU y depurar
+```bash
+# En una terminal: iniciar QEMU con servidor GDB
+./run-qemu.sh
+
+# En otra terminal: conectar GDB
+docker exec -it rvqemu /bin/bash
+cd /home/rvqemu-dev/workspace/TEA
+gdb-multiarch tea.elf
+```
+
+---
+
+
+# README Original
 # Entorno de desarrollo RISC-V con QEMU y GDB
 
 Este proyecto proporciona un entorno completo para desarrollo y depuración de programas bare-metal en arquitectura RISC-V de 32 bits, utilizando QEMU y GDB dentro de un contenedor Docker.
